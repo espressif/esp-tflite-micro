@@ -182,7 +182,7 @@ TfLiteStatus LogisticEval(TfLiteContext* context, TfLiteNode* node) {
 }
 
 TfLiteStatus LogisticPrepareLut(TfLiteContext* context, TfLiteNode* node) {
-  TfLiteStatus status = LogisticPrepare(context, node);
+  TfLiteStatus status = micro::LogisticPrepareReference(context, node);
 #if ESP_NN
   if (status != kTfLiteOk) {
     return status;
