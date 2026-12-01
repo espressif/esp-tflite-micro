@@ -1,4 +1,4 @@
-version: "1.4.3"
+version: "1.4.4"
 description: TensorFlow Lite Micro component for ESP-IDF
 url: https://github.com/espressif/esp-tflite-micro
 repository: https://github.com/espressif/esp-tflite-micro.git
@@ -9,9 +9,9 @@ dependencies:
   idf:
     version: ">=5.1"
   espressif/esp-nn:
-    # >=1.4.2: the batched per-channel FC on ESP32-S3 without a stack array
-    # sized by the output channels
-    version: ">=1.4.2"
+    # ^1.5.0: any 1.x from 1.5.0 on. 2.x changes the API and needs a
+    # deliberate move to ^2.0.0.
+    version: "^1.5.0"
 files:
   exclude:
     - scripts
