@@ -38,7 +38,7 @@ limitations under the License.
 #include "esp_main.h"
 
 #if DISPLAY_SUPPORT
-#include "draw/sw/lv_draw_sw_utils.h"
+#include "lvgl.h"
 #endif
 
 static const char* TAG = "app_camera";
