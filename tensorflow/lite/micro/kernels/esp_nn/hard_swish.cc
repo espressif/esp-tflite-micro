@@ -59,7 +59,7 @@ void* HardSwishInit(TfLiteContext* context, const char* buffer, size_t length) {
 
 #if ESP_NN
 TfLiteStatus HardSwishPrepareLut(TfLiteContext* context, TfLiteNode* node) {
-  TfLiteStatus status = tflite::micro::HardSwishPrepare(context, node);
+  TfLiteStatus status = tflite::micro::HardSwishPrepareReference(context, node);
   if (status != kTfLiteOk) {
     return status;
   }
@@ -189,8 +189,8 @@ TFLMRegistration Register_HARD_SWISH() {
   return tflite::micro::RegisterOp(HardSwishInit, HardSwishPrepareLut,
                                    HardSwishEval);
 #else
-  return tflite::micro::RegisterOp(HardSwishInit, tflite::micro::HardSwishPrepare,
-                                   HardSwishEval);
+  return tflite::micro::RegisterOp(
+      HardSwishInit, tflite::micro::HardSwishPrepareReference, HardSwishEval);
 #endif
 }
 
