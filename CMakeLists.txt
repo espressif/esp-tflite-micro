@@ -126,7 +126,12 @@ endif()
 # The flatbuffers settings upstream's Makefiles pass (tflite-micro#3958).
 set(flatbuffers_flags -DFLATBUFFERS_LOCALE_INDEPENDENT=0 -DFLATBUFFERS_PREFER_PRINTF=1)
 
-set(common_flags -DTF_LITE_STATIC_MEMORY -DTF_LITE_DISABLE_X86_NEON ${flatbuffers_flags} -O3
+# ESP-NN rounds twice when it requantizes. Upstream's default is single rounding
+# since tflite-micro#3933: keep the reference kernels bit-exact with ESP-NN.
+set(rounding_flags -DTFLITE_SINGLE_ROUNDING=0)
+
+set(common_flags -DTF_LITE_STATIC_MEMORY -DTF_LITE_DISABLE_X86_NEON ${flatbuffers_flags}
+                 ${rounding_flags} -O3
                  -Wstrict-aliasing -Wno-unused-parameter -Wall -Wextra -Wvla
                  -Wsign-compare -Wdouble-promotion -Wswitch -Wunused-function
                  -Wmissing-field-initializers -ffunction-sections -fdata-sections
@@ -142,5 +147,6 @@ target_compile_options(${COMPONENT_LIB} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:
 set_source_files_properties(${tfmicro_kernels_dir}/esp_nn/depthwise_conv.cc
                             PROPERTIES COMPILE_FLAGS -O2)
 
-target_compile_options(${COMPONENT_LIB} INTERFACE -DTF_LITE_STATIC_MEMORY ${flatbuffers_flags})
+target_compile_options(${COMPONENT_LIB} INTERFACE -DTF_LITE_STATIC_MEMORY ${flatbuffers_flags}
+                                                  ${rounding_flags})
 target_link_libraries(${COMPONENT_LIB} PRIVATE -lm)
